@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Rasoi · DESKTOP / LAPTOP composition  (≥ 1200px)
+   Full labelled sidebar with brand + account footer, wide multi-column
+   dashboards, 3–4 column card grids, side-by-side floor sections, centred
+   dialogs and a full-height split sign-in screen.
+   Scoped to this range so phone and tablet layouts are unaffected.
+   ========================================================================== */
+@media (min-width: 1200px) {
+  :root { --nav-w: 264px; --gutter: 36px; --hdr-h: 68px; --tg-scale: 1.25; }
+
+  /* ----- Shell: sidebar + content ----- */
+  .app { max-width: none; box-shadow: none; }
+  .app.shell { display: grid; grid-template-columns: var(--nav-w) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .bnav { display: none; }
+  .side {
+    display: flex; flex-direction: column; grid-column: 1; grid-row: 1 / 3; position: sticky; top: 0; align-self: start; height: 100dvh;
+    padding: 22px 16px 18px; background: var(--side-bg); border-right: 1px solid var(--line); overflow-y: auto;
+  }
+  .side-brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 22px; }
+  .side-brand .logo-text { font-size: 26px; }
+  .side-nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .side-item { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-radius: 16px; font-size: 14.5px; font-weight: 600; }
+  .side-foot { display: flex; flex-direction: column; gap: 2px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .side-foot .pop-item { padding: 9px 12px; font-size: 13.5px; border-radius: 14px; }
+  /* Header and content share the right-hand column so the header can stay sticky for the whole page. */
+  .hdr { grid-column: 2; grid-row: 1 / 3; align-self: start; z-index: 40; height: var(--hdr-h); padding: 0 var(--gutter); gap: 14px; }
+  .hdr-brand, .hdr-tag { display: none; }
+  .hdr-ctx { display: flex; flex-direction: column; line-height: 1.2; }
+  .hdr-ctx b { font-size: 16px; letter-spacing: -.01em; } .hdr-ctx span { font-size: 12px; color: var(--muted); }
+  .hdr .icon-btn { width: 42px; height: 42px; }
+  .hdr-avatar { display: none; } /* the account lives in the sidebar footer */
+  .main { grid-column: 2; grid-row: 1 / 3; width: 100%; max-width: 1480px; margin: 0 auto; padding: calc(var(--hdr-h) + 10px) var(--gutter) 56px; }
+  .main-flush { padding-bottom: 56px; }
+  .pagehead { padding: 12px 0 18px; } .pagehead h1 { font-size: 30px; letter-spacing: -.025em; } .pagehead p { font-size: 13.5px; }
+  .app-plain { display: block; }
+  h3 { font-size: 16px; }
+
+  /* ----- Controls scale ----- */
+  .btn { height: 44px; } .btn-sm { height: 34px; }
+  .tabs, .chips { margin-bottom: 16px; }
+  .tab { height: 40px; padding: 0 22px; font-size: 14px; }
+  .searchbar { max-width: 560px; }
+  .card { padding: 18px 20px; }
+
+  /* ----- Owner dashboard: 12-column analytics board ----- */
+  .dash { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 22px; align-items: start; }
+  .dash > * { min-width: 0; grid-column: 1 / -1; }
+  .dash-hero { grid-column: 1 / 9; grid-row: 1; }
+  .dash-qa { grid-column: 9 / 13; grid-row: 1 / 3; }
+  .dash-range { grid-column: 1 / 9; grid-row: 2; }
+  .dash-kpis { grid-column: 1 / 9; grid-row: 3; }
+  .dash-over { grid-column: 9 / 13; grid-row: 3 / 5; }
+  .dash-chart { grid-column: 1 / 9; grid-row: 4; }
+  .dash-top { grid-column: 1 / 5; grid-row: 5; }
+  .dash-staff { grid-column: 5 / 9; grid-row: 5; }
+  .dash-pay { grid-column: 9 / 13; grid-row: 5; }
+  .dash .tiles { grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 4px; }
+  .dash .tile.wide { grid-column: span 2; }
+  .dash .tile { padding: 16px 16px; min-height: 92px; } .dash .tile b { font-size: 25px; }
+  .dash .tile.tile-hero { min-height: 0; } .dash .tile.tile-hero b { font-size: 34px; }
+  .rest-card { padding: 26px 30px; margin-bottom: 14px; } .rest-card h2 { font-size: 27px; } .rest-card .sm { font-size: 13.5px; }
+  .rest-ico { width: 84px; height: 84px; } .rest-ico svg { width: 84px; height: 84px; }
+  .hero-sprig { width: 130px; height: 130px; right: 24px; }
+  .hero-chips span { font-size: 12.5px; padding: 4px 12px; }
+  .dash .over-card { padding: 22px 18px; gap: 18px; } .dash .over-card .donut { transform: scale(1.12); margin: 6px 0; }
+  .dash .qa { grid-template-columns: 1fr; gap: 10px; }
+  .dash .qa button { flex-direction: row; justify-content: flex-start; gap: 14px; padding: 11px 16px; font-size: 14.5px; }
+  .dash .qa .qa-ico { width: 40px; height: 40px; border-radius: 14px; }
+  .dash-range { align-self: start; }
+  .dash .mini3 b { font-size: 18px; }
+  .dash .sect-head { margin-top: 6px; }
+  /* Master dashboard uses its own arrangement of the same regions */
+  .dash-master .dash-head { grid-column: 1 / -1; grid-row: 1; }
+  .dash-master .dash-kpis { grid-column: 1 / -1; grid-row: 2; } .dash-master .dash-kpis.tiles { grid-template-columns: repeat(7, 1fr); }
+  .dash-master .dash-chart { grid-column: 1 / 8; grid-row: 3; }
+  .dash-master .dash-qa { grid-column: 8 / 13; grid-row: 3; }
+  .dash-master .dash-top { grid-column: 1 / -1; grid-row: 4; }
+  .dash-master .tile { flex-direction: column; align-items: flex-start; text-align: left; }
+
+  /* ----- Lists become 3–4 column card grids ----- */
+  .scrollbox, .menu-scroll { max-height: none; overflow: visible; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; align-items: start; }
+  .scrollbox > .card, .scrollbox > .menu-item { margin-bottom: 0; }
+  .scrollbox > .empty { grid-column: 1 / -1; }
+  .scrollbox > .card:only-child { grid-column: 1 / -1; max-width: 960px; }
+  .kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; align-items: start; }
+  .kgrid > .card { margin-bottom: 0; }
+  .sumrow { max-width: 640px; grid-template-columns: repeat(3, 1fr); } .sumrow b { font-size: 24px; }
+
+  /* ----- Floor plans ----- */
+  .plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+  .zone-canvas { aspect-ratio: 16 / 11; }
+  .actions2 { max-width: 520px; }
+  .legend { font-size: 13px; gap: 16px; }
+
+  /* ----- Dialogs ----- */
+  .sheet-back { align-items: center; padding: 32px; backdrop-filter: blur(3px); }
+  .sheet { width: min(100%, 620px); border-radius: var(--r-sheet); max-height: 86dvh; animation: pop-in .2s cubic-bezier(.2, .8, .2, 1); }
+  .sheet-tall { height: auto; min-height: 460px; max-height: 86dvh; }
+  .sheet-handle { display: none; }
+  .sheet-head { padding: 18px 24px 8px; } .sheet-head h3 { font-size: 19px; } .sheet-body { padding: 8px 24px 16px; } .sheet-foot { padding: 14px 24px 18px; }
+  @keyframes pop-in { from { transform: scale(.96) translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .pop { right: var(--gutter); top: 64px; }
+  .toasts { left: calc(50% + var(--nav-w) / 2); bottom: 32px; }
+  .dock { left: calc(50% + var(--nav-w) / 2); width: min(calc(100% - var(--nav-w)), 720px); }
+
+  /* ----- Sign-in: full-height split ----- */
+  .auth { flex-direction: row; min-height: 100dvh; }
+  .auth-art { flex: 1 1 56%; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 18px; padding: 48px; border-radius: 0 56px 56px 0; box-shadow: var(--sh-2); }
+  .auth-art-copy { align-items: center; flex: none; gap: 10px; }
+  .auth-art .logo-lg { flex-direction: column; gap: 6px; } .auth-art .logo-lg .logo-text { font-size: 54px; }
+  .auth-art .logo-lg svg { width: 76px; height: 76px; }
+  .auth-sub { font-size: 20px; font-weight: 600; } .auth-tag { font-size: 24px; margin-top: 6px; }
+  .auth-art .art-bowl { width: min(520px, 78%); max-width: none; margin-top: 8px; }
+  .auth-sprig-a { display: block; width: 130px; left: 48px; top: 56px; } .auth-sprig-b { display: block; width: 110px; right: 56px; bottom: 56px; transform: scaleX(-1); }
+  .auth-panel { flex: 1 1 44%; padding: 48px 56px; align-items: center; }
+  .auth-card { max-width: 420px; padding: 0; }
+  .auth-card h2 { font-size: 32px; }
+}
+
+/* Very wide screens: keep reading lines comfortable, let grids breathe. */
+@media (min-width: 1700px) {
+  .main { max-width: 1680px; }
+  .kgrid { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); }
+}

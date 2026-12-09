@@ -1,0 +1,344 @@
+/* ==========================================================================
+   Rasoi · design tokens (green + orange)
+   The ONLY place where colours, radii, shadows, gradients and type values are
+   defined. base.css / screens.css / premium.css / layout-*.css consume these
+   variables. Light is the default; dark applies when <html data-theme="dark">
+   (see src/utils/theme.js).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Typography ---- */
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* ---- Brand: Rasoi green (primary) ---- */
+  --brand: #0e9253;
+  --brand-hover: #0b7d46;
+  --brand-press: #08683a;
+  --brand-deep: #064e32;
+  --brand-text: #0a7442;          /* green used as TEXT / icon colour on light surfaces (5.9:1) */
+  --brand-soft: #e8f6ee;
+  --brand-tint: #cdeedd;
+  --brand-ring: rgba(14, 146, 83, .24);
+  --on-brand: #ffffff;
+
+  /* ---- Brand: Rasoi orange (secondary) ---- */
+  --accent: #f26a21;              /* the logo orange */
+  --accent-deep: #d9570f;
+  --accent-soft: #fff0e3;
+  --accent-ink: #b24a09;          /* orange as text (4.9:1) */
+  --on-accent: #ffffff;
+
+  /* ---- Neutrals: warm cream + navy ink ---- */
+  --ink: #14213d;
+  --ink-2: #364258;
+  --muted: #647086;
+  --bg: #fbf7ee;                  /* warm cream app background */
+  --page-bg: #efe7d6;             /* area outside the app column on very wide screens */
+  --surface: #ffffff;             /* cards */
+  --surface-raised: #ffffff;      /* sheets, popovers, inputs, chips */
+  --surface-sunken: #f4eddd;      /* segmented track, wells */
+  --hdr-bg: rgba(251, 247, 238, .9);
+  --nav-bg: rgba(255, 255, 255, .96);
+  --side-bg: #ffffff;
+
+  /* ---- Lines ---- */
+  --line: rgba(20, 33, 61, .08);
+  --line-strong: rgba(20, 33, 61, .13);
+  --field-line: rgba(20, 33, 61, .24);
+  --scrim: rgba(10, 24, 18, .5);
+  --handle: #d9d1be;
+
+  /* ---- Inverse (toasts, kitchen table badge) ---- */
+  --inverse-bg: #14213d;
+  --inverse-ink: #ffffff;
+  --logo-ink: #073f2a;            /* wordmark colour: unchanged from the original logo */
+
+  /* ---- Status families: solid / soft background / text-on-soft ---- */
+  --ok: #17a05d;      --ok-soft: #e3f6ec;      --ok-ink: #0f7040;
+  --orange: #f26a21;  --orange-soft: #fff0e3;  --orange-ink: #b24a09;  --orange-fill: #cf530c;
+  --amber: #eba90c;   --amber-soft: #fff5d6;   --amber-ink: #7d5800;
+  --blue: #2f6fe4;    --blue-soft: #e8f0ff;    --blue-ink: #2456b4;
+  --purple: #7c4dde;  --purple-soft: #f0eaff;  --purple-ink: #6339bd;
+  --grey: #8a8f99;    --grey-soft: #eef0f2;    --grey-ink: #454c59;
+  --danger: #d6383a;  --danger-soft: #ffe5e5;  --danger-ink: #b0272a;
+  --flash: #fff3c7;
+
+  /* ---- Gradients (used on hero cards, primary actions and key widgets only) ---- */
+  --grad-brand: linear-gradient(135deg, #17a862 0%, #0b7d46 100%);
+  --grad-brand-hero: linear-gradient(135deg, #12a35f 0%, #0a7544 55%, #064e32 100%);
+  --grad-accent: linear-gradient(135deg, #f67f2c 0%, #d9570f 100%);
+  --grad-accent-hero: linear-gradient(135deg, #ff9442 0%, #f26a21 55%, #d9570f 100%);
+  --grad-cream: linear-gradient(160deg, #fffdf8 0%, #fdf1dc 100%);
+  --grad-blue: linear-gradient(135deg, #4b86f0 0%, #2f5fd0 100%);
+  --grad-purple: linear-gradient(135deg, #9a6cf0 0%, #6f40d2 100%);
+  --grad-amber: linear-gradient(135deg, #f7bd2a 0%, #e0990a 100%);
+  --grad-danger: linear-gradient(135deg, #e5575a 0%, #c42a2d 100%);
+  --on-hero: #ffffff;
+  --on-hero-2: rgba(255, 255, 255, .84);
+
+  /* ---- Table glyphs (floor plan) ---- */
+  --tg-ok: #17a05d;      --tg-ok-chair: #8fdcb2;
+  --tg-orange: #f26a21;  --tg-orange-chair: #f8b085;
+  --tg-amber: #eba90c;   --tg-amber-chair: #f7d880;
+  --tg-grey: #8a8f99;    --tg-grey-chair: #cdd0d6;
+  --canvas-bg: #f7f0df;
+  --canvas-grid: rgba(20, 33, 61, .045);
+  --canvas-border: #e6dcc4;
+  --canvas-empty: #8a7f66;
+  --veg: #17a05d;  --nonveg: #c0392b;
+
+  /* ---- Shape ---- */
+  --r-pill: 9999px;
+  --r-card: 20px;
+  --r-tile: 18px;
+  --r-field: 16px;
+  --r-sheet: 26px;
+
+  /* ---- Elevation ---- */
+  --sh-1: 0 1px 2px rgba(20, 33, 61, .05), 0 10px 22px -14px rgba(20, 33, 61, .2);
+  --sh-2: 0 18px 40px -14px rgba(20, 33, 61, .32);
+  --sh-btn: 0 8px 16px -8px rgba(11, 125, 70, .7);
+  --sh-btn-accent: 0 8px 16px -8px rgba(217, 87, 15, .7);
+  --sh-hero: 0 18px 34px -16px rgba(8, 104, 58, .65);
+
+  /* ---- Layout (set per breakpoint in layout-*.css) ---- */
+  --nav-w: 0px;
+  --content-max: 560px;
+  --gutter: 14px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --brand: #16a862;
+  --brand-hover: #1dbb70;
+  --brand-press: #2ccb7f;
+  --brand-deep: #0a4a2f;
+  --brand-text: #5fdc9b;
+  --brand-soft: rgba(36, 190, 112, .14);
+  --brand-tint: rgba(36, 190, 112, .26);
+  --brand-ring: rgba(95, 220, 155, .32);
+  --on-brand: #ffffff;
+
+  --accent: #ff8a3d;
+  --accent-deep: #f26a21;
+  --accent-soft: rgba(255, 138, 61, .16);
+  --accent-ink: #ffab74;
+  --on-accent: #ffffff;
+
+  --ink: #f3f0e6;
+  --ink-2: #d3d0c4;
+  --muted: #9ca59d;
+  --bg: #0d1612;
+  --page-bg: #070d0a;
+  --surface: #15221c;
+  --surface-raised: #1b2b23;
+  --surface-sunken: #0f1a15;
+  --hdr-bg: rgba(13, 22, 18, .9);
+  --nav-bg: rgba(27, 43, 35, .96);
+  --side-bg: #101b16;
+
+  --line: rgba(255, 255, 255, .07);
+  --line-strong: rgba(255, 255, 255, .13);
+  --field-line: rgba(255, 255, 255, .24);
+  --scrim: rgba(0, 0, 0, .66);
+  --handle: #3b4d44;
+
+  --inverse-bg: #f3f0e6;
+  --inverse-ink: #15221c;
+  --logo-ink: #f3f0e6;            /* dark-green wordmark would vanish on dark; the orange mark is untouched */
+
+  --ok: #2bc576;      --ok-soft: rgba(43, 197, 118, .16);    --ok-ink: #79e0a8;
+  --orange: #ff8a3d;  --orange-soft: rgba(255, 138, 61, .17); --orange-ink: #ffac76;  --orange-fill: #c9530c;
+  --amber: #f2b624;   --amber-soft: rgba(242, 182, 36, .17);  --amber-ink: #f7ce6a;
+  --blue: #6b97f2;    --blue-soft: rgba(107, 151, 242, .18);  --blue-ink: #a2c0ff;
+  --purple: #a07af0;  --purple-soft: rgba(160, 122, 240, .2); --purple-ink: #c6adff;
+  --grey: #9aa39c;    --grey-soft: rgba(255, 255, 255, .09);  --grey-ink: #d3d0c4;
+  --danger: #ff6366;  --danger-soft: rgba(255, 99, 102, .17);  --danger-ink: #ff9395;
+  --flash: #3b3714;
+
+  --grad-brand: linear-gradient(135deg, #1bb06a 0%, #0d8a50 100%);
+  --grad-brand-hero: linear-gradient(135deg, #12925a 0%, #0b6a40 55%, #083f28 100%);
+  --grad-accent: linear-gradient(135deg, #f67f2c 0%, #cf530c 100%);
+  --grad-accent-hero: linear-gradient(135deg, #e87a30 0%, #c85a14 55%, #9a420b 100%);
+  --grad-cream: linear-gradient(160deg, #1b2b23 0%, #15221c 100%);
+  --grad-blue: linear-gradient(135deg, #4b7fe0 0%, #2f58c0 100%);
+  --grad-purple: linear-gradient(135deg, #8c62e0 0%, #6538c8 100%);
+  --grad-amber: linear-gradient(135deg, #e8aa1c 0%, #c58308 100%);
+  --grad-danger: linear-gradient(135deg, #e5575a 0%, #bd2528 100%);
+
+  --tg-ok: #25b46f;      --tg-ok-chair: #1d6b48;
+  --tg-orange: #ff7a2e;  --tg-orange-chair: #8a4116;
+  --tg-amber: #e0a00e;   --tg-amber-chair: #7d5c0b;
+  --tg-grey: #7c847d;    --tg-grey-chair: #424a44;
+  --canvas-bg: #14201a;
+  --canvas-grid: rgba(255, 255, 255, .05);
+  --canvas-border: #2c3d34;
+  --canvas-empty: #93a398;
+  --veg: #3ed482;  --nonveg: #ff7566;
+
+  --sh-1: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 22px -14px rgba(0, 0, 0, .7);
+  --sh-2: 0 18px 40px -12px rgba(0, 0, 0, .75);
+  --sh-btn: 0 8px 16px -8px rgba(22, 168, 98, .6);
+  --sh-btn-accent: 0 8px 16px -8px rgba(242, 106, 33, .6);
+  --sh-hero: 0 18px 34px -16px rgba(0, 0, 0, .8);
+}
+
+/* ==========================================================================
+   Rasoi · Red / Black / White visual identity
+   Context-led hybrid light theme: keep content surfaces light; use dark
+   surfaces selectively for navigation, emphasis and premium contrast.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --brand: #F20D16;
+  --brand-hover: #D90B13;
+  --brand-press: #B9000B;
+  --brand-deep: #790008;
+  --brand-text: #C6000B;
+  --brand-soft: #FFF0F0;
+  --brand-tint: #FFD9DA;
+  --brand-ring: rgba(242, 13, 22, .22);
+  --on-brand: #FFFFFF;
+
+  /* Secondary accent */
+  --accent: #171313;
+  --accent-deep: #090808;
+  --accent-soft: #F0EEEE;
+  --accent-ink: #292323;
+  --on-accent: #FFFFFF;
+
+  /* Light-first surfaces */
+  --ink: #171313;
+  --ink-2: #403A3A;
+  --muted: #716B6B;
+  --bg: #F4F4F4;
+  --page-bg: #ECEAEA;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --surface-sunken: #F0EEEE;
+  --hdr-bg: rgba(255, 255, 255, .92);
+  --nav-bg: rgba(255, 255, 255, .97);
+  --side-bg: #171313;
+
+  /* Lines and overlays */
+  --line: rgba(23, 19, 19, .08);
+  --line-strong: rgba(23, 19, 19, .14);
+  --field-line: rgba(23, 19, 19, .22);
+  --scrim: rgba(12, 8, 8, .52);
+  --handle: #D8D4D4;
+  --inverse-bg: #171313;
+  --inverse-ink: #FFFFFF;
+  --logo-ink: #171313;
+
+  /* Semantic statuses remain distinct from brand red */
+  --ok: #16834A; --ok-soft: #E7F5EC; --ok-ink: #12663B;
+  --orange: #D97706; --orange-soft: #FFF3DF; --orange-ink: #98500A; --orange-fill: #B85D08;
+  --amber: #D99A18; --amber-soft: #FFF5D9; --amber-ink: #795400;
+  --blue: #2868C7; --blue-soft: #EAF1FC; --blue-ink: #214F98;
+  --purple: #7250B5; --purple-soft: #F0ECF8; --purple-ink: #593B96;
+  --grey: #858080; --grey-soft: #F0EEEE; --grey-ink: #514B4B;
+  --danger: #F20D16; --danger-soft: #FDEBEC; --danger-ink: #B9000B;
+  --flash: #FFF0C2;
+
+  /* Smooth blended gradients, not split colour blocks */
+  --grad-brand: linear-gradient(125deg, #F20D16 0%, #C6000B 58%, #790008 100%);
+  --grad-brand-hero: linear-gradient(125deg, #F20D16 0%, #C6000B 48%, #790008 100%);
+  --grad-accent: linear-gradient(125deg, #292323 0%, #171313 58%, #090808 100%);
+  --grad-accent-hero: linear-gradient(125deg, #423838 0%, #171313 58%, #090808 100%);
+  --grad-cream: linear-gradient(145deg, #FFFFFF 0%, #F4F4F4 100%);
+  --grad-blue: linear-gradient(135deg, #3979D4 0%, #214F98 100%);
+  --grad-purple: linear-gradient(135deg, #8060C4 0%, #593B96 100%);
+  --grad-amber: linear-gradient(135deg, #E8B443 0%, #B8790B 100%);
+  --grad-danger: linear-gradient(125deg, #F20D16 0%, #A8000A 100%);
+  --on-hero: #FFFFFF;
+  --on-hero-2: rgba(255, 255, 255, .86);
+
+  /* Floor-plan status colours */
+  --tg-ok: #16834A; --tg-ok-chair: #A5D8B8;
+  --tg-orange: #D97706; --tg-orange-chair: #F0C58E;
+  --tg-amber: #D99A18; --tg-amber-chair: #F1D995;
+  --tg-grey: #858080; --tg-grey-chair: #D6D2D2;
+  --canvas-bg: #FFFFFF;
+  --canvas-grid: rgba(23, 19, 19, .045);
+  --canvas-border: #E7E3E3;
+  --canvas-empty: #8A8282;
+  --veg: #16834A; --nonveg: #C62828;
+
+  /* Shadows */
+  --sh-1: 0 1px 2px rgba(23, 19, 19, .04), 0 10px 24px -16px rgba(23, 19, 19, .22);
+  --sh-2: 0 18px 42px -16px rgba(23, 19, 19, .28);
+  --sh-btn: 0 8px 18px -9px rgba(198, 0, 11, .65);
+  --sh-btn-accent: 0 8px 18px -9px rgba(23, 19, 19, .42);
+  --sh-hero: 0 18px 36px -16px rgba(185, 0, 11, .48);
+}
+
+/* Explicit opt-in dark mode remains available; it is not the default. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --brand: #FF3038;
+  --brand-hover: #FF4D54;
+  --brand-press: #E20D16;
+  --brand-deep: #8F0710;
+  --brand-text: #FF6B70;
+  --brand-soft: rgba(242, 13, 22, .15);
+  --brand-tint: rgba(242, 13, 22, .25);
+  --brand-ring: rgba(255, 75, 82, .32);
+  --on-brand: #FFFFFF;
+  --accent: #FFFFFF;
+  --accent-deep: #E8E4E4;
+  --accent-soft: rgba(255, 255, 255, .09);
+  --accent-ink: #FFFFFF;
+  --on-accent: #171313;
+  --ink: #FFFFFF;
+  --ink-2: #E1DCDC;
+  --muted: #AAA2A2;
+  --bg: #171313;
+  --page-bg: #090808;
+  --surface: #211C1C;
+  --surface-raised: #292323;
+  --surface-sunken: #120F0F;
+  --hdr-bg: rgba(23, 19, 19, .92);
+  --nav-bg: rgba(33, 28, 28, .97);
+  --side-bg: #090808;
+  --line: rgba(255, 255, 255, .08);
+  --line-strong: rgba(255, 255, 255, .15);
+  --field-line: rgba(255, 255, 255, .24);
+  --scrim: rgba(0, 0, 0, .7);
+  --handle: #514949;
+  --inverse-bg: #FFFFFF;
+  --inverse-ink: #171313;
+  --logo-ink: #FFFFFF;
+  --ok: #36B878; --ok-soft: rgba(54, 184, 120, .15); --ok-ink: #83DDB0;
+  --orange: #E7A04A; --orange-soft: rgba(231, 160, 74, .15); --orange-ink: #F2C184; --orange-fill: #B86A1C;
+  --amber: #E7B64B; --amber-soft: rgba(231, 182, 75, .15); --amber-ink: #F3D28A;
+  --blue: #75A5F0; --blue-soft: rgba(117, 165, 240, .16); --blue-ink: #A9C8FA;
+  --purple: #B49AE8; --purple-soft: rgba(180, 154, 232, .16); --purple-ink: #D0BFF3;
+  --grey: #A49B9B; --grey-soft: rgba(255, 255, 255, .09); --grey-ink: #D8D1D1;
+  --danger: #FF6268; --danger-soft: rgba(255, 98, 104, .16); --danger-ink: #FF9A9E;
+  --flash: #40331A;
+  --grad-brand: linear-gradient(125deg, #FF3038 0%, #C6000B 58%, #790008 100%);
+  --grad-brand-hero: linear-gradient(125deg, #FF3038 0%, #C6000B 48%, #520008 100%);
+  --grad-accent: linear-gradient(125deg, #423838 0%, #211C1C 58%, #090808 100%);
+  --grad-accent-hero: linear-gradient(125deg, #514545 0%, #211C1C 58%, #090808 100%);
+  --grad-cream: linear-gradient(145deg, #292323 0%, #171313 100%);
+  --grad-danger: linear-gradient(125deg, #FF3038 0%, #A8000A 100%);
+  --tg-ok: #36B878; --tg-ok-chair: #1D6947;
+  --tg-orange: #E7A04A; --tg-orange-chair: #75471C;
+  --tg-amber: #E7B64B; --tg-amber-chair: #705719;
+  --tg-grey: #A49B9B; --tg-grey-chair: #514949;
+  --canvas-bg: #211C1C;
+  --canvas-grid: rgba(255, 255, 255, .05);
+  --canvas-border: #403838;
+  --canvas-empty: #B7ADAD;
+  --veg: #36B878; --nonveg: #FF777C;
+  --sh-1: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 24px -16px rgba(0, 0, 0, .7);
+  --sh-2: 0 18px 42px -16px rgba(0, 0, 0, .75);
+  --sh-btn: 0 8px 18px -9px rgba(242, 13, 22, .65);
+  --sh-btn-accent: 0 8px 18px -9px rgba(0, 0, 0, .55);
+  --sh-hero: 0 18px 36px -16px rgba(185, 0, 11, .55);
+}

@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Rasoi · TABLET composition  (768px – 1199px)
+   Own layout, not a stretched phone: compact icon rail on the left, two-column
+   dashboards, card grids for lists, centred modal dialogs, two-part sign-in card.
+   Everything here is scoped to this range so phone and desktop are unaffected.
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 1199px) {
+  :root { --nav-w: 96px; --gutter: 26px; --hdr-h: 64px; --tg-scale: 1.12; }
+
+  /* ----- Shell: rail + content ----- */
+  .app { max-width: none; box-shadow: none; }
+  .app.shell { display: grid; grid-template-columns: var(--nav-w) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .bnav { display: none; }
+  .rail {
+    display: flex; flex-direction: column; align-items: stretch; gap: 8px; grid-column: 1; grid-row: 1 / 3;
+    position: sticky; top: 0; align-self: start; height: 100dvh; padding: 18px 10px; background: var(--side-bg); border-right: 1px solid var(--line);
+  }
+  .rail-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 11px 4px 9px; border-radius: 18px; font-size: 11.5px; font-weight: 600; text-align: center; line-height: 1.15; }
+  /* Header and content share the right-hand column so the header can stay sticky for the whole page. */
+  .hdr { grid-column: 2; grid-row: 1 / 3; align-self: start; z-index: 40; height: var(--hdr-h); padding: 0 var(--gutter); gap: 12px; }
+  .hdr-brand .logo-text { font-size: 22px; }
+  .hdr-ctx { display: flex; flex-direction: column; line-height: 1.2; padding-left: 14px; margin-left: 4px; border-left: 1px solid var(--line-strong); }
+  .hdr-ctx b { font-size: 13.5px; } .hdr-ctx span { font-size: 11.5px; color: var(--muted); }
+  .hdr .icon-btn { width: 40px; height: 40px; }
+  .main { grid-column: 2; grid-row: 1 / 3; width: 100%; max-width: 1040px; margin: 0 auto; padding: calc(var(--hdr-h) + 8px) var(--gutter) 48px; }
+  .main-flush { padding-bottom: 48px; }
+  .pagehead { padding: 10px 0 14px; } .pagehead h1 { font-size: 26px; letter-spacing: -.02em; }
+  .app-plain { display: block; }
+
+  /* ----- Typography / controls scale ----- */
+  .btn { height: 44px; } .btn-sm { height: 34px; }
+  .tabs, .chips { gap: 8px; margin-bottom: 14px; }
+  .tab { height: 40px; padding: 0 20px; font-size: 14px; }
+
+  /* ----- Owner / Master dashboard: two columns ----- */
+  .dash { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; align-items: start; }
+  .dash > * { grid-column: 1 / -1; min-width: 0; }
+  .dash .dash-over, .dash .dash-qa, .dash .dash-top, .dash .dash-staff { grid-column: auto; }
+  .dash-pay, .dash-chart, .dash-kpis, .dash-hero, .dash-range, .dash-head { grid-column: 1 / -1; }
+  /* Pair widgets into rows: overview | quick actions, then chart, then top items | staff, then payments. */
+  .dash-over, .dash-qa { order: 1; } .dash-chart { order: 2; } .dash-top, .dash-staff { order: 3; } .dash-pay { order: 4; }
+  .dash .tiles { grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+  .dash .tile.wide { grid-column: 1 / -1; }
+  .dash .tile { padding: 16px; } .dash .tile b { font-size: 24px; }
+  .rest-card { padding: 22px 24px; } .rest-card h2 { font-size: 24px; } .rest-ico { width: 72px; height: 72px; } .rest-ico svg { width: 72px; height: 72px; }
+  .over-card { flex-direction: row; justify-content: space-around; padding: 18px; }
+  .over-card .tstat { grid-template-columns: 1fr; width: auto; min-width: 140px; }
+  .over-card .tstat > div { flex-direction: row; justify-content: space-between; padding: 8px 12px; }
+  .dash .qa { grid-template-columns: 1fr; } .dash .qa button { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 12px 16px; font-size: 13.5px; }
+  .dash-master .dash-qa, .dash-master .dash-top { grid-column: 1 / -1; }
+
+  /* ----- Lists become card grids (page scrolls instead of an inner scroller) ----- */
+  .scrollbox, .menu-scroll { max-height: none; overflow: visible; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .scrollbox > .card, .scrollbox > .menu-item { margin-bottom: 0; }
+  .scrollbox > .empty { grid-column: 1 / -1; }
+  .scrollbox > .card:only-child { grid-column: 1 / -1; }
+  .kgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .kgrid > .card { margin-bottom: 0; }
+  .sumrow { max-width: 560px; }
+
+  /* ----- Floor plans: two sections side by side ----- */
+  .plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .zone-canvas { aspect-ratio: 4 / 3; }
+  .legend { font-size: 12.5px; }
+  .actions2 { max-width: 560px; }
+
+  /* ----- Dialogs: centred modal instead of bottom sheet ----- */
+  .sheet-back { align-items: center; padding: 24px; }
+  .sheet { width: min(100%, 580px); border-radius: var(--r-sheet); max-height: 88dvh; animation: pop-in .2s cubic-bezier(.2, .8, .2, 1); }
+  .sheet-tall { height: auto; max-height: 88dvh; min-height: 420px; }
+  .sheet-handle { display: none; }
+  .sheet-head { padding: 16px 20px 6px; } .sheet-body { padding: 8px 20px 14px; } .sheet-foot { padding: 12px 20px 16px; }
+  @keyframes pop-in { from { transform: scale(.96) translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .pop { right: var(--gutter); top: 60px; }
+  .toasts { left: calc(50% + var(--nav-w) / 2); bottom: 28px; }
+  .dock { left: calc(50% + var(--nav-w) / 2); width: min(calc(100% - var(--nav-w)), 640px); }
+
+  /* ----- Sign-in: centred two-part card (art | form) ----- */
+  .auth { align-items: center; justify-content: center; padding: 32px; background: radial-gradient(900px 500px at 15% 0, color-mix(in srgb, var(--brand) 12%, transparent), transparent 60%), radial-gradient(800px 500px at 100% 100%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%), var(--bg); }
+  .auth { flex-direction: row; }
+  .auth-art, .auth-panel { flex: none; }
+  .auth-art { width: 330px; min-height: 480px; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; padding: 34px 22px 24px; border-radius: 32px 0 0 32px; box-shadow: none; }
+  .auth-art-copy { align-items: center; flex: none; }
+  .auth-art .logo-lg { flex-direction: column; } .auth-art .logo-lg .logo-text { font-size: 38px; }
+  .auth-art .art-bowl { width: 100%; max-width: 280px; }
+  .auth-panel { width: 400px; min-height: 480px; background: var(--surface); border: 1px solid var(--line); border-left: 0; border-radius: 0 32px 32px 0; box-shadow: var(--sh-2); padding: 34px 32px; }
+  .auth-sprig-a { display: block; width: 74px; left: 10px; top: 60px; } .auth-sprig-b { display: block; width: 60px; right: 12px; bottom: 150px; transform: scaleX(-1); }
+}
+
+/* Portrait tablets & narrow tablet windows: stack the sign-in card. */
+@media (min-width: 768px) and (max-width: 900px) {
+  .auth { flex-direction: column; padding: 24px; }
+  .auth-art { width: min(560px, 100%); min-height: 0; flex-direction: row; text-align: left; border-radius: 32px 32px 0 0; padding: 26px 28px; }
+  .auth-art-copy { align-items: flex-start; flex: 1; } .auth-art .logo-lg { flex-direction: row; }
+  .auth-art .art-bowl { width: 44%; max-width: 230px; }
+  .auth-panel { width: min(560px, 100%); min-height: 0; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 32px 32px; }
+  .auth-sprig-a, .auth-sprig-b { display: none; }
+}
